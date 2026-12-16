@@ -35,8 +35,8 @@ const groups=[
 {type:'word',emoji:'🔤',names:['Word Scramble','Letter Mix','Word Builder','Unscramble It','Jumbled Words','Quick Spelling','Word Wizard','Letter Race','Hidden Word','Word Puzzle']},
 {type:'odd',emoji:'🧐',names:['Odd One Out','Find the Different','Spot the Odd','Shape Detective','Emoji Intruder','Quick Spot','Which Is Different','Odd Tile','Visual Search','Eagle Eye']}
 ];
-const games=groups.flatMap((g,gi)=>g.names.map((name,i)=>({name,emoji:g.emoji,type:g.type,desc:descriptions[g.type],id:gi*10+i})));
 const descriptions={tap:'Tap the target as many times as you can!',math:'Solve the quick question before your score runs out.',memory:'Find all matching pairs with the fewest moves.',guess:'Find the secret number using the hints.',rps:'Choose your move and play against the computer.',color:'Choose the color that matches the word.',reaction:'Wait for green, then tap as quickly as possible.',sequence:'Watch the pattern and repeat it in order.',word:'Unscramble the mixed-up letters.',odd:'Find the one tile that is different.'};
+const games=groups.flatMap((g,gi)=>g.names.map((name,i)=>({name,emoji:g.emoji,type:g.type,desc:descriptions[g.type],id:gi*10+i})));
 const grid=document.getElementById('gamegrid'),area=()=>document.getElementById('gamearea');let timer=null;
 games.forEach(g=>{const c=document.createElement('article');c.className='card';c.dataset.name=g.name.toLowerCase();c.innerHTML='<div class="emoji">'+g.emoji+'</div><h3>'+g.name+'</h3><p>'+g.desc+'</p><button>Play game</button>';c.querySelector('button').onclick=()=>openGame(g);grid.appendChild(c)});
 function filterGames(){let q=document.getElementById('search').value.toLowerCase(),n=0;document.querySelectorAll('.card').forEach(c=>{let show=c.dataset.name.includes(q);c.classList.toggle('hidden',!show);if(show)n++});document.getElementById('count').textContent=n+' games'}
