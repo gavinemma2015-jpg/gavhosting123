@@ -17,6 +17,12 @@ main{max-width:1100px;margin:auto;padding:28px 18px 60px}.hero{padding:34px 28px
 </style></head>
 <body><header><div class="brand">🎮 Arcade-zone</div><nav><button onclick="showHome()">Home</button><button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">All games</button></nav></header>
 <main><section class="hero"><span class="pill">100 FREE BROWSER MINI-GAMES</span><h1>Pick a game.<br>Jump right in.</h1><p>Welcome to Arcade-zone! Choose from 100 quick arcade challenges. Play right here in Safari — no downloads or payment needed.</p><button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore all 100 ↓</button></section>
+<section class="sectionhead" aria-label="Featured game"><div><h2>Featured game</h2><div class="muted">Play a popular driving challenge</div></div></section>
+<article class="card" style="max-width:420px;margin-bottom:22px">
+<div class="emoji">🚙</div><h3>Drive Mad</h3>
+<p>Drive over ramps and tricky obstacles. Open the original game on Poki.</p>
+<a href="https://poki.com/en/g/drive-mad" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;border-radius:12px;padding:10px 14px;background:linear-gradient(100deg,var(--accent),#4b8bff);color:white;font-weight:700">Play Drive Mad ↗</a>
+</article>
 <div class="searchrow"><input id="search" type="search" placeholder="Search all 100 games..." aria-label="Search games" oninput="filterGames()"><button onclick="document.getElementById('search').value='';filterGames()">Clear</button></div>
 <div class="sectionhead" id="games"><div><h2>All games</h2><div class="muted">Tap any game to play</div></div><span class="pill" id="count">100 games</span></div>
 <section class="grid" id="gamegrid">
